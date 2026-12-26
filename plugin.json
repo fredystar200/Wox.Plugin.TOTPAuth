@@ -1,0 +1,232 @@
+{
+  "Id": "d4e8a91c-7b3f-4c26-9a51-2f8b0c6e7d42",
+  "TriggerKeywords": ["totp", "2fa", "otp"],
+  "Commands": [
+    {
+      "Command": "add",
+      "Description": "i18n:command_add"
+    },
+    {
+      "Command": "scan",
+      "Description": "i18n:command_scan"
+    },
+    {
+      "Command": "import",
+      "Description": "i18n:command_import"
+    },
+    {
+      "Command": "export",
+      "Description": "i18n:command_export"
+    },
+    {
+      "Command": "lock",
+      "Description": "i18n:command_lock"
+    },
+    {
+      "Command": "security",
+      "Aliases": ["sec", "vault"],
+      "Description": "i18n:command_security"
+    },
+    {
+      "Command": "reset",
+      "Aliases": ["factory-reset", "wipe"],
+      "Description": "i18n:command_reset"
+    }
+  ],
+  "Name": "i18n:plugin_name",
+  "Description": "i18n:plugin_desc",
+  "Author": "fredystar200",
+  "Version": "1.0.0",
+  "MinWoxVersion": "2.5.0",
+  "Runtime": "nodejs",
+  "Website": "https://github.com/fredystar200/Wox.Plugin.TOTPAuth",
+  "Entry": "index.js",
+  "Icon": "relative:images/app.svg",
+  "SupportedOS": ["windows", "darwin", "linux"],
+  "SettingDefinitions": [
+    {
+      "Type": "select",
+      "Value": {
+        "Key": "defaultAction",
+        "Label": "i18n:setting_default_action",
+        "Tooltip": "i18n:setting_default_action_tip",
+        "DefaultValue": "copy",
+        "IsMulti": false,
+        "Options": [
+          { "Label": "i18n:action_copy", "Value": "copy" },
+          { "Label": "i18n:action_paste", "Value": "paste" },
+          { "Label": "i18n:action_copy_and_paste", "Value": "copy_and_paste" }
+        ]
+      }
+    },
+    {
+      "Type": "checkbox",
+      "Value": {
+        "Key": "groupCodeDigits",
+        "Label": "i18n:setting_group_digits",
+        "Tooltip": "i18n:setting_group_digits_tip",
+        "DefaultValue": "true"
+      }
+    },
+    {
+      "Type": "checkbox",
+      "Value": {
+        "Key": "copyWithoutSpaces",
+        "Label": "i18n:setting_copy_no_spaces",
+        "Tooltip": "i18n:setting_copy_no_spaces_tip",
+        "DefaultValue": "true"
+      }
+    },
+    {
+      "Type": "checkbox",
+      "Value": {
+        "Key": "showNextCode",
+        "Label": "i18n:setting_show_next",
+        "Tooltip": "i18n:setting_show_next_tip",
+        "DefaultValue": "true"
+      }
+    },
+    {
+      "Type": "checkbox",
+      "Value": {
+        "Key": "privacyMode",
+        "Label": "i18n:setting_privacy_mode",
+        "Tooltip": "i18n:setting_privacy_mode_tip",
+        "DefaultValue": "false"
+      }
+    },
+    {
+      "Type": "checkbox",
+      "Value": {
+        "Key": "advanceHotpOnCopy",
+        "Label": "i18n:setting_advance_hotp",
+        "Tooltip": "i18n:setting_advance_hotp_tip",
+        "DefaultValue": "true"
+      }
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "clipboardClearSeconds",
+        "Label": "i18n:setting_clipboard_clear",
+        "Tooltip": "i18n:setting_clipboard_clear_tip",
+        "DefaultValue": "30",
+        "MaxLines": 1,
+        "Validators": [
+          {
+            "Type": "is_number",
+            "Value": { "IsInteger": true, "IsFloat": false }
+          }
+        ]
+      }
+    },
+    {
+      "Type": "textbox",
+      "Value": {
+        "Key": "autoLockMinutes",
+        "Label": "i18n:setting_auto_lock",
+        "Tooltip": "i18n:setting_auto_lock_tip",
+        "DefaultValue": "15",
+        "MaxLines": 1,
+        "Validators": [
+          {
+            "Type": "is_number",
+            "Value": { "IsInteger": true, "IsFloat": false }
+          }
+        ]
+      }
+    }
+  ],
+  "I18n": {
+    "en_US": {
+      "plugin_name": "TOTP Authenticator",
+      "plugin_desc": "Offline TOTP/HOTP/Steam Guard 2FA authenticator with live countdowns, encrypted vault, QR scanning/export, and imports from Aegis, 2FAS, Google Auth, Bitwarden, Proton, Ente, andOTP, FreeOTP+, Raivo, and CSV.",
+      "command_add": "Add a new 2FA account manually or from an otpauth:// URI",
+      "command_scan": "Scan a 2FA or Google Authenticator migration QR code from screen",
+      "command_import": "Import codes from another authenticator app (file or pasted text)",
+      "command_export": "Export vault backup (Encrypted JSON, Aegis JSON, otpauth://, or CSV)",
+      "command_lock": "Lock the encrypted vault immediately",
+      "command_security": "Manage master password encryption and vault storage",
+      "command_reset": "Reset vault — delete all TOTP codes and master password (for forgotten password)",
+      "setting_default_action": "Default Enter action",
+      "setting_default_action_tip": "Action triggered when pressing Enter on an account row.",
+      "action_copy": "Copy code",
+      "action_paste": "Paste into active window",
+      "action_copy_and_paste": "Copy and paste",
+      "setting_group_digits": "Group digits in display",
+      "setting_group_digits_tip": "Format 6-digit codes as '123 456' and 8-digit codes as '1234 5678'.",
+      "setting_copy_no_spaces": "Copy codes without spaces",
+      "setting_copy_no_spaces_tip": "Always copy/paste raw digits like '123456' for maximum site compatibility.",
+      "setting_show_next": "Show next code in preview",
+      "setting_show_next_tip": "Display the upcoming code in the preview pane so you never race an expiring timer.",
+      "setting_privacy_mode": "Privacy mode (mask codes)",
+      "setting_privacy_mode_tip": "Hide codes as ••• ••• until explicitly revealed (copy/paste still delivers the real code).",
+      "setting_advance_hotp": "Advance HOTP counter on copy",
+      "setting_advance_hotp_tip": "Automatically increment counter-based HOTP accounts after copying or pasting.",
+      "setting_clipboard_clear": "Auto-clear clipboard (seconds)",
+      "setting_clipboard_clear_tip": "Safely clear the copied code after this many seconds (0 disables). Only clears if clipboard hasn't changed.",
+      "setting_auto_lock": "Auto-lock vault (minutes)",
+      "setting_auto_lock_tip": "Lock an encrypted vault after this many minutes of inactivity (0 disables)."
+    },
+    "fr_FR": {
+      "plugin_name": "Authentificateur TOTP",
+      "plugin_desc": "Authentificateur 2FA hors ligne (TOTP/HOTP/Steam Guard) avec coffre chiffré, minuteur en direct, scan/export QR et import depuis Aegis, 2FAS, Google Auth, Bitwarden, Proton, Ente, andOTP, FreeOTP+, Raivo et CSV.",
+      "command_add": "Ajouter un compte 2FA manuellement ou via une URI otpauth://",
+      "command_scan": "Scanner un QR code 2FA ou Google Authenticator à l'écran",
+      "command_import": "Importer des codes depuis une autre application d'authentification",
+      "command_export": "Exporter le coffre (JSON chiffré, Aegis, otpauth:// ou CSV)",
+      "command_lock": "Verrouiller immédiatement le coffre chiffré",
+      "command_security": "Gérer le mot de passe maître et le stockage du coffre",
+      "command_reset": "Réinitialiser le coffre — supprimer tous les codes TOTP et le mot de passe maître",
+      "setting_default_action": "Action par défaut (Entrée)",
+      "setting_default_action_tip": "Action exécutée en appuyant sur Entrée sur un compte.",
+      "action_copy": "Copier le code",
+      "action_paste": "Coller dans la fenêtre active",
+      "action_copy_and_paste": "Copier et coller",
+      "setting_group_digits": "Grouper les chiffres à l'affichage",
+      "setting_group_digits_tip": "Afficher les codes à 6 chiffres sous la forme « 123 456 ».",
+      "setting_copy_no_spaces": "Copier les codes sans espaces",
+      "setting_copy_no_spaces_tip": "Toujours copier/coller les chiffres bruts (« 123456 »).",
+      "setting_show_next": "Afficher le code suivant dans l'aperçu",
+      "setting_show_next_tip": "Montre le prochain code pour éviter les expirations de dernière seconde.",
+      "setting_privacy_mode": "Mode confidentialité (masquer les codes)",
+      "setting_privacy_mode_tip": "Masque les codes par ••• ••• jusqu'à révélation explicite.",
+      "setting_advance_hotp": "Incrémenter le compteur HOTP après copie",
+      "setting_advance_hotp_tip": "Incrémente automatiquement les comptes HOTP après copie ou collage.",
+      "setting_clipboard_clear": "Effacer le presse-papiers automatiquement (secondes)",
+      "setting_clipboard_clear_tip": "Efface le code copié après ce délai (0 pour désactiver) s'il n'a pas été remplacé.",
+      "setting_auto_lock": "Verrouillage automatique du coffre (minutes)",
+      "setting_auto_lock_tip": "Verrouille le coffre chiffré après ce délai d'inactivité (0 pour désactiver)."
+    },
+    "zh_CN": {
+      "plugin_name": "TOTP 验证器",
+      "plugin_desc": "离线 TOTP/HOTP/Steam Guard 二次验证插件，支持实时倒计时、加密保险库、二维码扫描与导出，以及从 Aegis、2FAS、Google 验证器、Bitwarden、Proton、Ente、andOTP、FreeOTP+、Raivo 和 CSV 导入。",
+      "command_add": "手动添加或通过 otpauth:// 链接添加 2FA 账户",
+      "command_scan": "从屏幕截图扫描 2FA 或 Google 验证器迁移二维码",
+      "command_import": "从其他验证器应用导入（文件或粘贴文本）",
+      "command_export": "导出保险库备份（加密 JSON、Aegis JSON、otpauth:// 或 CSV）",
+      "command_lock": "立即锁定加密保险库",
+      "command_security": "管理主密码加密与保险库存储",
+      "command_reset": "重置保险库 — 删除所有 TOTP 验证码和主密码（用于忘记主密码时）",
+      "setting_default_action": "默认回车操作",
+      "setting_default_action_tip": "在账户行按下回车时执行的操作。",
+      "action_copy": "复制验证码",
+      "action_paste": "粘贴到当前窗口",
+      "action_copy_and_paste": "复制并粘贴",
+      "setting_group_digits": "分组显示数字",
+      "setting_group_digits_tip": "将 6 位验证码显示为 '123 456'，8 位显示为 '1234 5678'。",
+      "setting_copy_no_spaces": "复制时不包含空格",
+      "setting_copy_no_spaces_tip": "始终复制/粘贴纯数字 '123456'。",
+      "setting_show_next": "在预览中显示下一个验证码",
+      "setting_show_next_tip": "避免在即将过期时提交失败。",
+      "setting_privacy_mode": "隐私模式（隐藏验证码）",
+      "setting_privacy_mode_tip": "默认显示为 ••• •••，复制/粘贴仍为真实验证码。",
+      "setting_advance_hotp": "复制后自动递增 HOTP 计数器",
+      "setting_advance_hotp_tip": "复制或粘贴 HOTP 验证码后自动 +1。",
+      "setting_clipboard_clear": "自动清空剪贴板（秒）",
+      "setting_clipboard_clear_tip": "仅在剪贴板未被更改时安全清空（0 表示禁用）。",
+      "setting_auto_lock": "自动锁定保险库（分钟）",
+      "setting_auto_lock_tip": "闲置指定分钟后自动锁定加密保险库（0 表示禁用）。"
+    }
+  }
+}
