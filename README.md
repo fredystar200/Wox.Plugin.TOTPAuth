@@ -64,16 +64,17 @@ Live ticking countdowns · Encrypted AES-256-GCM vault · Screen QR scanner · E
 
 ## 🚀 Installation
 
-### From GitHub Releases (Recommended)
-1. Download `Wox.Plugin.TOTPAuth.wox` from the [Releases](https://github.com/fredystar200/Wox.Plugin.TOTPAuth/releases/latest) page.
-2. **Double-click** the `.wox` file (or drag and drop it into Wox Launcher).
-3. Confirm the installation prompt in Wox.
-
 ### From Wox Plugin Store
 Once listed in the store, open Wox and run:
 ```text
 wpm install TOTP Authenticator
 ```
+
+### From GitHub Releases
+1. Download `Wox.Plugin.TOTPAuth.wox` from the [Releases](https://github.com/fredystar200/Wox.Plugin.TOTPAuth/releases/latest) page.
+2. **Double-click** the `.wox` file (or drag and drop it into Wox Launcher).
+3. Confirm the installation prompt in Wox.
+
 
 ### Manual Install
 1. Download or build the plugin (`npm install && npm run build`).
