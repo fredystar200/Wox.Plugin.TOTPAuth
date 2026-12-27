@@ -69,7 +69,7 @@ Live ticking countdowns · Encrypted AES-256-GCM vault · Screen QR scanner · E
 2. **Double-click** the `.wox` file (or drag and drop it into Wox Launcher).
 3. Confirm the installation prompt in Wox.
 
-### From Wox Plugin Store (If Wox's team accepts)
+### From Wox Plugin Store
 Once listed in the store, open Wox and run:
 ```text
 wpm install TOTP Authenticator
