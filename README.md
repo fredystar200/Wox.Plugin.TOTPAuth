@@ -203,10 +203,7 @@ npm run package     # Build dist/Wox.Plugin.TOTPAuth.wox
 
 ---
 
-## 👤 Author
-
-**fredystar200**
 
 ## 📄 License
 
-Distributed under the MIT License. Add a `LICENSE` file in your repository if you wish to publish under MIT.
+Distributed under the MIT License.
